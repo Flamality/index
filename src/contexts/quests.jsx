@@ -1,15 +1,18 @@
-// QuestsProvider.js
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useRef,
+} from "react";
+
 import { Notifications } from "./notifications";
 import { account } from "../services/appwrite";
 
 export const Quests = createContext(null);
 
 const defaultQuests = {
-  visit: {
-    title: "Welcome!",
-    description: "Visit the website for the first time",
-  },
   boop: {
     title: "Boop!",
     description: "Click on Mizu at the bottom of the page!",
@@ -22,57 +25,148 @@ const defaultQuests = {
     title: "Erm...",
     description: "Visit the 404 page.",
   },
+  tab: {
+    title: "Accessibility",
+    description: "Navigate with tab 20 times.",
+  },
+  search: {
+    title: "Search Party",
+    description: "Open to Find in Page.",
+  },
 };
 
 export const QuestsProvider = ({ children }) => {
   const { createNotification } = useContext(Notifications);
-  const [quests, setQuests] = useState(defaultQuests);
-  const grantQuest = (quest) => {
-    if (quests[quest]?.rewarded) {
-      return;
-    }
-    createNotification(
-      "quest",
-      `${quests[quest]?.title}`,
-      quests[quest]?.description,
-    );
-    setQuests((prevQuests) => ({
-      ...prevQuests,
-      [quest]: {
-        ...prevQuests[quest],
-        rewarded: true,
-      },
-    }));
-    document.cookie = `quests=${JSON.stringify({ ...quests, [quest]: { ...quests[quest], rewarded: true } })}; path=/`;
-  };
 
+  const [quests, setQuests] = useState(defaultQuests);
+  const [tabs, setTabs] = useState(0);
+
+  const questsRef = useRef(defaultQuests);
+
+  // Save quests to cookies
+  const saveQuests = useCallback((updated) => {
+    questsRef.current = updated;
+    setQuests(updated);
+
+    document.cookie = `quests=${encodeURIComponent(
+      JSON.stringify(updated),
+    )}; path=/; max-age=31536000; SameSite=Lax`;
+  }, []);
+
+  // Grant a quest
+  const grantQuest = useCallback(
+    (quest) => {
+      if (!defaultQuests[quest]) return;
+
+      const current = questsRef.current;
+
+      if (current[quest]?.rewarded) return;
+
+      const updated = {
+        ...current,
+        [quest]: {
+          ...current[quest],
+          rewarded: true,
+        },
+      };
+
+      saveQuests(updated);
+
+      createNotification(
+        "quest",
+        defaultQuests[quest].title,
+        defaultQuests[quest].description,
+      );
+    },
+    [saveQuests, createNotification],
+  );
+
+  // Load quests from cookies
   useEffect(() => {
-    const cookies = document.cookie;
-    const questCookie = cookies
+    const questCookie = document.cookie
       .split("; ")
       .find((row) => row.startsWith("quests="));
-    if (questCookie) {
-      const questValue = questCookie.split("=")[1];
-      const newQuests = { ...defaultQuests, ...JSON.parse(questValue) };
-      setQuests(newQuests);
+
+    if (!questCookie) return;
+
+    try {
+      const saved = JSON.parse(
+        decodeURIComponent(questCookie.substring("quests=".length)),
+      );
+
+      const loaded = {
+        ...defaultQuests,
+        ...saved,
+      };
+
+      questsRef.current = loaded;
+      setQuests(loaded);
+    } catch (error) {
+      console.error("Failed to load quests:", error);
     }
   }, []);
 
+  // Quest event listeners
+  useEffect(() => {
+    const handleCopy = () => {
+      grantQuest("copycat");
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === "Tab") {
+        setTabs((prev) => {
+          const next = prev + 1;
+
+          if (next >= 20) {
+            grantQuest("tab");
+          }
+
+          return next;
+        });
+      }
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "f") {
+        grantQuest("search");
+      }
+    };
+
+    document.addEventListener("copy", handleCopy);
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("copy", handleCopy);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [grantQuest]);
+
+  // Account syncing
   const syncToAccount = () => {
-    account.get().then((response) => {
-      console.log("Syncing quests to account:", quests);
+    account.get().then(() => {
+      console.log("Syncing quests to account:", questsRef.current);
     });
   };
+
   const syncFromAccount = () => {
-    console.log("Syncing quests from account:", quests);
+    console.log("Syncing quests from account:", questsRef.current);
   };
+
+  // Reset quests on logout
   const logout = () => {
-    setQuests(defaultQuests);
-    document.cookie = `quests=${JSON.stringify(defaultQuests)}; path=/`;
+    const reset = { ...defaultQuests };
+
+    saveQuests(reset);
+    setTabs(0);
   };
+
   return (
     <Quests.Provider
-      value={{ grantQuest, syncToAccount, syncFromAccount, logout, quests }}
+      value={{
+        grantQuest,
+        syncToAccount,
+        syncFromAccount,
+        logout,
+        quests,
+      }}
     >
       {children}
     </Quests.Provider>

@@ -1,9 +1,11 @@
-import React, { useState } from "react";
+import React, { useContext, useState } from "react";
 
 import styles from "./Footer.module.css";
 import { FaChevronDown } from "react-icons/fa6";
+import { Quests } from "../../../../contexts/quests";
 
 export default function Footer() {
+  const { grantQuest } = useContext(Quests);
   const [open1, setOpen1] = useState(false);
   const [open2, setOpen2] = useState(false);
   const [open3, setOpen3] = useState(false);
@@ -16,7 +18,12 @@ export default function Footer() {
           <div className={styles.left_container}>
             <div className={styles.left_language}></div>
           </div>
-          <img src="https://flamality.com/images/Mizu3.png" />
+          <img
+            src="https://flamality.com/images/Mizu3.png"
+            onClick={() => {
+              grantQuest("boop");
+            }}
+          />
         </div>
         <div className={styles.right}>
           <div className={`${styles.cat} ${open1 && styles.open}`}>

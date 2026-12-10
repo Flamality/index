@@ -7,8 +7,9 @@ import {
   Presences,
   Realtime,
   Avatars,
+  Tracking,
+  Analytics,
 } from "appwrite";
-
 export const client = new Client();
 
 client
@@ -25,6 +26,14 @@ export const functions = new Functions(client);
 export const avatar = new Avatars(client);
 export const presences = new Presences(client);
 export const realtime = new Realtime(client);
+export const tracking = new Tracking(
+  new Analytics(client),
+  "6b104e140000932a6a6e",
+);
+
+tracking.start();
+tracking.enableAutoDownloadTracking();
+
 export const randomID = () => {
   var random = Math.floor(1e9 + Math.random() * 9e9);
   return random.toString();

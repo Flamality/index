@@ -1,0 +1,18 @@
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  button {
+    font-size: 1.5rem;
+    padding: 1rem;
+    margin: 0.5rem;
+    border-radius: 0.5rem;
+    background-color: var(--color-surface);
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+
+    &:hover {
+      background-color: var(--color-surface-alt);
+    }
+  }
+}
