@@ -1,0 +1,37 @@
+{
+  "files": [
+    "Mizu1.jpg",
+    "Mizu1.png",
+    "Mizu2.jpg",
+    "Mizu2.png",
+    "Mizu3.jpg",
+    "Mizu3.png",
+    "MizuMC.png",
+    "Mountain.jpg",
+    "Mountain.png",
+    "MountainNoMizu.jpg",
+    "kit/banner.png",
+    "kit/icon.png",
+    "sc_decor/hexagon.png",
+    "sc_decor/love.png",
+    "sc_decor/pentagram.png",
+    "sc_decor/stars.png",
+    "Mountain/MountainLayer1.png",
+    "Mountain/MountainLayer2.png",
+    "Mountain/MountainLayer3.png",
+    "Mountain/MountainLayer4.png",
+    "Mountain/MountainLayer5.png",
+    "Mountain/MountainLayer6.png"
+  ],
+  "resFolders": {
+    "files": [
+      "Mizu1.jpg",
+      "Mizu1.png",
+      "Mizu2.jpg",
+      "Mizu2.png",
+      "Mizu3.jpg",
+      "Mizu3.png"
+    ],
+    "res": [256, 512, 720, 1080]
+  }
+}

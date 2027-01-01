@@ -37,6 +37,7 @@ const TermsOfService = lazy(
 const Privacy = lazy(
   () => import("./frontend/docs/components/builtin/Privacy.mdx"),
 );
+const Dir = lazy(() => import("./frontend/directory/Dir"));
 
 export default function Routing() {
   return (
@@ -151,6 +152,14 @@ export default function Routing() {
         element={
           <Suspense fallback={<Loading />}>
             <Projects />
+          </Suspense>
+        }
+      />
+      <Route
+        path="/images"
+        element={
+          <Suspense fallback={<Loading />}>
+            <Dir />
           </Suspense>
         }
       />
