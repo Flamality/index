@@ -14,6 +14,7 @@ import NavBar from "../../components/ui/NavBar/NavBar";
 import Banner from "./Components/Banner/Banner";
 import Hero from "./Components/Hero/Hero";
 import SocialCards from "./Components/Cards/SocialCard/SocialCards";
+import Emoticons from "./Components/Cards/Emoticons/Emoticons";
 function App() {
   const { showModal } = useContext(Layers);
 
@@ -39,6 +40,7 @@ function App() {
         <DiscordCard />
         <SocialCards />
         <AccountCard />
+        <Emoticons />
         {/* <ZoneZero /> */}
         <div className={styles.link_cards}>
           <LinkCard

@@ -36,7 +36,7 @@ export default function Hero() {
           return (
             <img
               key={i}
-              src={`/images/Mountain${season === "winter" ? "/winter" : ""}/MountainLayer${i + 1}.png`}
+              src={`/images/Mountain${season === "winter" ? "" : ""}/MountainLayer${i + 1}.png`}
               className={
                 styles.hero_background_layer + " " + styles[`layer${i + 1}`]
               }
