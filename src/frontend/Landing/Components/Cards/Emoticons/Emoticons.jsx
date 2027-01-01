@@ -4,9 +4,7 @@ import styles from "./Emoticons.module.css";
 
 const BRAILLE_BLANK = "⠀";
 const WIDTH = 100;
-const HEIGHT = 50;
-const INTERVAL = 50;
-const DURATION = 1400;
+const HEIGHT = 40;
 
 function stringToArray(str) {
   const lines = str.replace(/^\n|\n$/g, "").split("\n");
@@ -121,9 +119,24 @@ export default function Emoticons() {
 
   return (
     <div className={styles.container} onClick={change}>
+      <p className={styles.description}>
+        Cool Things & Stuff that interests me
+      </p>
       <pre className={styles.art}>
         {display.map((row) => row.join("")).join("\n")}
       </pre>
+      <div className={styles.timeLine}>
+        <p>
+          {index + 1} / {emotes.length}
+        </p>
+        <p>Click to change</p>
+        {/* <div
+          className={styles.timeLineFill}
+          style={{
+            width: `${((DURATION - timeTillNextChange) / DURATION) * 100}%`,
+          }}
+        ></div> */}
+      </div>
     </div>
   );
 }

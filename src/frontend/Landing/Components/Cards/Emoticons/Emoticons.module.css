@@ -5,9 +5,9 @@
   justify-content: center;
   width: 100%;
   cursor: pointer;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  background-color: var(--color-surface);
+  /* border: 1px solid var(--color-border); */
+  /* border-radius: var(--radius-lg); */
+  /* background-color: var(--color-surface); */
 }
 
 .art {
@@ -19,4 +19,48 @@
   font-variant-ligatures: none;
   color: var(--color-text-main);
   width: 100%;
+}
+
+.timeLine {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  flex-direction: column;
+
+  p {
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+}
+
+/* .timeLineFill {
+  height: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  background-color: var(--color-accent-primary-dark);
+  transition: width 0.1s linear;
+  border-radius: var(--radius-sm);
+} */
+
+@media screen and (max-width: 1400px) {
+  .art {
+    font-size: 0.4rem;
+  }
+}
+
+@media screen and (max-width: 720px) {
+  .art {
+    font-size: 0.3rem;
+  }
+}
+
+.description {
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  font-size: var(--header-4-size);
+  font-weight: 100;
+  font-family: var(--font-8bit);
 }

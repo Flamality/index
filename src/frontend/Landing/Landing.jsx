@@ -1,4 +1,5 @@
 import { useContext, useEffect, useState } from "react";
+import ValuesCard from "./Components/Cards/ValuesCard/ValuesCard";
 import DiscordCard from "./Components/Cards/DiscordCard/DiscordCard";
 import AccountCard from "./Components/Cards/AccountCard/AccountCard";
 import LinkCard from "./Components/Cards/LinkCard/LinkCard";
@@ -41,6 +42,7 @@ function App() {
         <SocialCards />
         <AccountCard />
         <Emoticons />
+        <ValuesCard />
         {/* <ZoneZero /> */}
         <div className={styles.link_cards}>
           <LinkCard
